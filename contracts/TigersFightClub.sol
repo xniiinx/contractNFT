@@ -2,10 +2,10 @@
 // Adapted from World of Women: https://etherscan.io/token/0xe785e82358879f061bc3dcac6f0444462d4b5330#readContract
 pragma solidity ^0.8.2;
 
-import "@openzeppelin/contracts@4.2.0/token/ERC721/ERC721.sol";
-import "@openzeppelin/contracts@4.2.0/token/ERC721/extensions/ERC721Enumerable.sol";
-import "@openzeppelin/contracts@4.2.0/access/Ownable.sol";
-import "@openzeppelin/contracts@4.2.0/utils/Counters.sol";
+import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+import "@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/utils/Counters.sol";
 
 contract TigersFightClub is ERC721, ERC721Enumerable, Ownable {
     using Counters for Counters.Counter;
