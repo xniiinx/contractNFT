@@ -2,11 +2,18 @@ const AvatarNFT = artifacts.require("AvatarNFT");
 
 const ether = 1e18;
 
-contract("NFT", accounts => {
+contract("AvatarNFT", accounts => {
     // it should deploy successfully
     it("should deploy successfully", async () => {
         const nft = await AvatarNFT.deployed();
         assert.ok(nft.address);
+    });
+
+    // price should equal 0.03 ether
+    it("should have a price of 0.03 ether", async () => {
+        const nft = await AvatarNFT.deployed();
+        const price = await nft.getPrice();
+        assert.equal(price, (0.03 * ether).toString());
     });
 
     // it should fail to mint when sale is not started
@@ -97,4 +104,20 @@ contract("NFT", accounts => {
         }
     });
 
+    it("should not be able to mint more than 500 tokens, when 500 tokens are minted, it should fail", async () => {
+        const nft = await AvatarNFT.deployed();
+
+        // set price to 0.0001 ether
+        await nft.setPrice(0.0001 * ether);
+
+        // try minting 20 * 101 tokens, which is more than the max allowed
+        try {
+            await Promise.all(Array(50).fill().map(() =>
+                nft.mint(20, { from: accounts[0], value: 0.0001 * 20 * ether })
+            ));
+        } catch (error) {
+            // check that error message has expected substring 'You cannot mint more than'
+            assert.include(error.message, "Not enough Tokens left");
+        }
+    })
 })
