@@ -18,9 +18,10 @@ contract MetaverseNFTFactory is Ownable {
     }
 
     function createNFT(
-        uint256 _startPrice, uint256 _maxSupply,
+        // uint256 _startPrice,
+        uint256 _maxSupply,
         uint256 _nReserved,
-        uint256 _maxTokensPerMint,
+        // uint256 _maxTokensPerMint,
         string memory _uri,
         string memory _name, string memory _symbol
     ) external {
@@ -28,9 +29,10 @@ contract MetaverseNFTFactory is Ownable {
         address clone = Clones.clone(proxyImplementation);
 
         SharedImplementationNFT(clone).initialize(
-            _startPrice, _maxSupply,
+            // _startPrice,
+            _maxSupply,
             _nReserved,
-            _maxTokensPerMint,
+            // _maxTokensPerMint,
             _uri,
             _name, _symbol
         );
